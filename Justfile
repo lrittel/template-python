@@ -1,3 +1,7 @@
+# The devshell exports the packages of its copier, which would shadow those of the
+# generated projects.
+unexport PYTHONPATH
+
 [group("test")]
 clean-test-projects:
     rm -rf test
