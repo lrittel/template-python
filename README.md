@@ -15,7 +15,7 @@ from the template and to update projects after changes to this template.
 - [Just](https://just.systems/)
 - [direnv](https://direnv.net/)
 - [Nix](https://nix.dev/) (optional)
-- [commitizen](https://commitizen-tools.github.io/commitizen/) (optional)
+- [gitlint](https://jorisroovers.com/gitlint/) (optional)
 - [pre-commit](https://pre-commit.com/)
 
 #### Creating a New Project

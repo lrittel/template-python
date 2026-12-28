@@ -101,10 +101,8 @@
 {%- if use_github_workflow +%}
             act
 {%- endif %}
-{%- if use_commitizen +%}
-            commitizen
-{%- endif %}
             entr
+            gitlint
             just
             uv
             pre-commit
