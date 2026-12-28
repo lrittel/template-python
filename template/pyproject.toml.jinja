@@ -20,9 +20,7 @@ dependencies = [
 dev = [
     "black>=25.1.0,<26.0.0",
     "isort>=6.0.1,<7.0.0",
-{%- if use_commitizen %}
-    "commitizen>=4.8.3,<5.0.0",
-{%- endif %}
+    "gitlint-core>=0.19.1,<0.20.0",
     "pre-commit>=4.2.0,<5.0.0",
 {%- if use_ruff %}
     "ruff>=0.12.0,<0.13.0",
@@ -93,18 +91,6 @@ convention = "pep257"
 [tool.mypy]
 ignore_missing_imports = true
 {% endif -%}
-{%- if use_commitizen %}
-[tool.commitizen]
-name = "cz_conventional_commits"
-tag_format = "v$major.$minor.$patch$prerelease"
-version_scheme = "pep440"
-version_provider = "poetry"
-update_changelog_on_bump = true
-major_version_zero = true
-#changelog_start_rev = "v0.1.0"
-changelog_incremental = false
-allowed_prefixes = ["fixup!", "squash!"]
-{%- endif %}
 {#
 vim: syntax=toml.jinja
 #}

@@ -23,7 +23,6 @@ create-test-projects: clean-test-projects
         --data min_python_version='3.13' \
         --data project_name=all-features \
         --data root_module_name=all_features \
-        --data use_commitizen=true \
         --data use_github_workflow=true \
         --data use_nix_flake=true \
         --data use_py_click=true \
@@ -37,7 +36,6 @@ create-test-projects: clean-test-projects
         --data min_python_version='3.10' \
         --data project_name=minimal-features \
         --data root_module_name=minimal_features \
-        --data use_commitizen=false \
         --data use_github_workflow=false \
         --data use_nix_flake=false \
         --data use_py_click=false \
@@ -51,7 +49,6 @@ create-test-projects: clean-test-projects
         --data min_python_version='3.14' \
         --data project_name=python-newest \
         --data root_module_name=python_newest \
-        --data use_commitizen=true \
         --data use_github_workflow=true \
         --data use_nix_flake=true \
         --data use_py_click=true \
@@ -65,7 +62,6 @@ create-test-projects: clean-test-projects
         --data min_python_version='3.10' \
         --data project_name=python-oldest \
         --data root_module_name=python_oldest \
-        --data use_commitizen=true \
         --data use_github_workflow=true \
         --data use_nix_flake=true \
         --data use_py_click=true \

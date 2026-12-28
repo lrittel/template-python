@@ -71,10 +71,9 @@ repos:
         types: [python]
 {%- endif %}
 
-  - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.8.3
+  - repo: https://github.com/jorisroovers/gitlint
+    rev: v0.19.1
     hooks:
-      - id: commitizen
-        stages: [commit-msg]
+      - id: gitlint
 
 # vim: ts=2:sw=2:et
