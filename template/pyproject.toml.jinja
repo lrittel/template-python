@@ -1,7 +1,7 @@
 [project]
 name = "{{ project_name }}"
 version = "0.0.0"
-description = "{{ description }}"
+description = {{ description | to_json(ensure_ascii=False) }}
 authors = []
 readme = "README.md"
 requires-python = ">={{ min_python_version }},<4"
