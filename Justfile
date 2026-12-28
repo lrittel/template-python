@@ -74,7 +74,7 @@ create-test-projects: clean-test-projects
     # Oldest Python version supported.
     just _create-test-project python-oldest \
         --data description="Tests the oldest Python version supported" \
-        --data min_python_version='3.14' \
+        --data min_python_version='3.10' \
         --data project_name=python-oldest \
         --data root_module_name=python_oldest \
         --data use_commitizen=true \
