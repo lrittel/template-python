@@ -12,7 +12,7 @@
 ## Commands
 {% set recipes = ["setup (installs dependencies)", "run-app", "run-tests", "watch-tests", "format/format-check (black + isort)"] %}
 {%- if use_ruff %}{% set recipes = recipes + ["lint (ruff — see below)"] %}{% endif %}
-{%- if use_mypy %}{% set recipes = recipes + ["typecheck (mypy)"] %}{% endif %}
+{%- if use_ty %}{% set recipes = recipes + ["typecheck (ty)"] %}{% endif %}
 {%- set recipes = recipes + ["check (every check, including the tests)"] %}
 {%- set recipes = recipes + ["run-pre-commit/run-pre-commit-all"] %}
 {%- if use_github_workflow %}{% set recipes = recipes + ["run-workflows (runs the GitHub Actions workflows locally via act)"] %}{% endif %}
@@ -25,7 +25,7 @@ Every module, class, and function/method needs a one-line docstring (ruff's `D10
 
 ## Claude Code hooks
 
-`.claude/hooks/` auto-formats a file right after it's edited, blocks `git commit` until the full test{% if use_mypy %}+typecheck{% endif %} suite passes, and gives a fast per-turn signal on `Stop` (scoped to `src`/`tests` changes only, for speed). See `.claude/settings.json` for how they're wired up.
+`.claude/hooks/` auto-formats a file right after it's edited, blocks `git commit` until the full test{% if use_ty %}+typecheck{% endif %} suite passes, and gives a fast per-turn signal on `Stop` (scoped to `src`/`tests` changes only, for speed). See `.claude/settings.json` for how they're wired up.
 {%- endif %}
 {#
 vim: syntax=markdown.jinja

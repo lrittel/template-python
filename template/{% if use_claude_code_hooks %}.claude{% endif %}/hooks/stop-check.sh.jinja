@@ -32,7 +32,7 @@ ${tests_output}
 
 "
 fi
-{% if use_mypy %}
+{% if use_ty %}
 typecheck_output="$(just typecheck 2>&1)"
 typecheck_status=$?
 if [ "$typecheck_status" -ne 0 ]; then

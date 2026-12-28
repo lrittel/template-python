@@ -3,13 +3,12 @@
 setup:
     uv sync
 
-# Removes generated caches: pytest's (.pytest_cache/){% if use_mypy %}, mypy's
-# (.mypy_cache/){% endif %}{% if use_ruff %}, ruff's (.ruff_cache/){% endif %}, and any stray
+# Removes generated caches: pytest's (.pytest_cache/){% if use_ruff %}, ruff's (.ruff_cache/){% endif %}, and any stray
 # __pycache__/ dirs left under src/tests. `.venv` isn't touched here — remove
 # it yourself (or `rm -rf .venv`) if you want a fully clean slate.
 [group('setup')]
 clean:
-    rm -rf .pytest_cache{% if use_mypy %} .mypy_cache{% endif %}{% if use_ruff %} .ruff_cache{% endif %}
+    rm -rf .pytest_cache{% if use_ruff %} .ruff_cache{% endif %}
     find src tests -type d -name __pycache__ -exec rm -rf {} +
 
 # Runs the main application with the given arguments.
@@ -58,16 +57,16 @@ lint:
     uv run ruff check src tests
 
 {% endif -%}
-{% if use_mypy %}
-# Type-checks with mypy.
+{% if use_ty %}
+# Type-checks with ty.
 [group('checks')]
 typecheck:
-    uv run mypy src tests
+    uv run ty check src tests
 
 {% endif -%}
 # Runs every check.
 [group('checks')]
-check: format-check{% if use_ruff %} lint{% endif %}{% if use_mypy %} typecheck{% endif %} run-tests
+check: format-check{% if use_ruff %} lint{% endif %}{% if use_ty %} typecheck{% endif %} run-tests
 
 # Run the pre-commit hook manually.
 [group('ci')]

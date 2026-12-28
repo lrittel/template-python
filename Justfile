@@ -27,7 +27,7 @@ create-test-projects: clean-test-projects
         --data use_nix_flake=true \
         --data use_py_click=true \
         --data use_ruff=true \
-        --data use_mypy=true \
+        --data use_ty=true \
         --data use_claude_code_hooks=true
 
     # No optional features enabled.
@@ -40,7 +40,7 @@ create-test-projects: clean-test-projects
         --data use_nix_flake=false \
         --data use_py_click=false \
         --data use_ruff=false \
-        --data use_mypy=false \
+        --data use_ty=false \
         --data use_claude_code_hooks=false
 
     # Newest Python version supported.
@@ -53,7 +53,7 @@ create-test-projects: clean-test-projects
         --data use_nix_flake=true \
         --data use_py_click=true \
         --data use_ruff=true \
-        --data use_mypy=true \
+        --data use_ty=true \
         --data use_claude_code_hooks=true
 
     # Oldest Python version supported.
@@ -66,7 +66,7 @@ create-test-projects: clean-test-projects
         --data use_nix_flake=true \
         --data use_py_click=true \
         --data use_ruff=true \
-        --data use_mypy=true \
+        --data use_ty=true \
         --data use_claude_code_hooks=true
 
 [group("test")]
