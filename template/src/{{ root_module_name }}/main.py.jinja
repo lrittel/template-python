@@ -18,9 +18,18 @@ class Settings:
 
 APP_NAME = "{{ project_name }}"
 PACKAGE_NAME = "{{ project_name }}"
-LOG_LEVEL_MAPPING = {
-    name.lower(): number for name, number in logging.getLevelNamesMapping().items()
-}
+# logging.getLevelNamesMapping() needs Python 3.11.
+LOG_LEVEL_NAMES = (
+    "CRITICAL",
+    "FATAL",
+    "ERROR",
+    "WARN",
+    "WARNING",
+    "INFO",
+    "DEBUG",
+    "NOTSET",
+)
+LOG_LEVEL_MAPPING = {name.lower(): getattr(logging, name) for name in LOG_LEVEL_NAMES}
 
 pass_settings = click.make_pass_decorator(Settings, ensure=True)
 
