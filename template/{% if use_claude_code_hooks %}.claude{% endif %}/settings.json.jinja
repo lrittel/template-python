@@ -1,10 +1,6 @@
 {
   "permissions": {
     "allow": [
-{%- if use_mkdocs %}
-      "Bash(just build-docs)",
-      "Bash(just serve-docs)",
-{%- endif %}
       "Bash(just run-pre-commit)",
       "Bash(just run-pre-commit-all)",
 {%- if use_github_workflow %}

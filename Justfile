@@ -27,7 +27,6 @@ create-test-projects: clean-test-projects
         --data use_direnv=true \
         --data use_github_workflow=true \
         --data use_just=true \
-        --data use_mkdocs=true \
         --data use_nix_flake=true \
         --data use_pre_commit=true \
         --data use_py_click=true \
@@ -45,7 +44,6 @@ create-test-projects: clean-test-projects
         --data use_direnv=false \
         --data use_github_workflow=false \
         --data use_just=true \
-        --data use_mkdocs=false \
         --data use_nix_flake=false \
         --data use_pre_commit=false \
         --data use_py_click=false \
@@ -63,7 +61,6 @@ create-test-projects: clean-test-projects
         --data use_direnv=true \
         --data use_github_workflow=true \
         --data use_just=true \
-        --data use_mkdocs=true \
         --data use_nix_flake=true \
         --data use_pre_commit=true \
         --data use_py_click=true \
@@ -81,7 +78,6 @@ create-test-projects: clean-test-projects
         --data use_direnv=true \
         --data use_github_workflow=true \
         --data use_just=true \
-        --data use_mkdocs=true \
         --data use_nix_flake=true \
         --data use_pre_commit=true \
         --data use_py_click=true \
