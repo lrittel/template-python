@@ -26,11 +26,6 @@ description:
   help: "Enter a short description of what the project does:"
   default: ""
 
-use_pre_commit:
-  type: bool
-  help: Do you want to set up a pre-commit configuration?
-  default: true
-
 use_commitizen:
   type: bool
   help: Do you want to set up a commitizen configuration?
@@ -51,16 +46,6 @@ use_nix_flake:
 #   type: bool
 #   help: Do you want to generate a Dockerfile for the project?
 #   default: true
-
-use_just:
-  type: bool
-  help: Do you want to use Just as a task runner?
-  default: true
-
-use_direnv:
-  type: bool
-  help: Do you want to set up environments automatically using direnv?
-  default: true
 
 use_py_click:
   type: bool
@@ -84,9 +69,8 @@ use_claude_code_hooks:
   help: >-
     Do you want Claude Code hooks set up (auto-format edited files, block
     `git commit` until tests/typecheck pass, a fast per-turn test/typecheck
-    check)? Assumes use_just.
-  default: "{{ use_just }}"
-  when: "{{ use_just }}"
+    check)?
+  default: true
 
 min_python_version:
   type: str
@@ -106,9 +90,6 @@ _tasks:
   # when pre-commit reformats files.
   # Add files again to include the formatting changes done by pre-commit.
   - command: |
-      {% if use_pre_commit %}
-        git add .
-        bash -c "just run-pre-commit-all || true"
-      {% endif %}
       git add .
-    when: "{{ use_just }}"
+      bash -c "just run-pre-commit-all || true"
+      git add .

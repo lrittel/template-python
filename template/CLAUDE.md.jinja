@@ -10,18 +10,14 @@
 - `tests/` — pytest, mirrors `src/{{ root_module_name }}/`
 
 ## Commands
-{% if use_just %}
-{%- set recipes = ["setup (installs dependencies)", "run-app", "run-tests", "watch-tests", "format/format-check (black + isort)"] %}
+{% set recipes = ["setup (installs dependencies)", "run-app", "run-tests", "watch-tests", "format/format-check (black + isort)"] %}
 {%- if use_ruff %}{% set recipes = recipes + ["lint (ruff — see below)"] %}{% endif %}
 {%- if use_mypy %}{% set recipes = recipes + ["typecheck (mypy)"] %}{% endif %}
 {%- set recipes = recipes + ["check (every check, including the tests)"] %}
-{%- if use_pre_commit %}{% set recipes = recipes + ["run-pre-commit/run-pre-commit-all"] %}{% endif %}
+{%- set recipes = recipes + ["run-pre-commit/run-pre-commit-all"] %}
 {%- if use_github_workflow %}{% set recipes = recipes + ["run-workflows (runs the GitHub Actions workflows locally via act)"] %}{% endif %}
 {%- set recipes = recipes + ["clean"] %}
 Run via `just <recipe>` from the repo root (see `Justfile` for the full list): {{ recipes | join(", ") }}.
-{% else %}
-No task runner is set up — use `uv run` directly: `uv run pytest`, `uv run black .`, `uv run isort .`{% if use_ruff %}, `uv run ruff check src tests`{% endif %}{% if use_mypy %}, `uv run mypy src tests`{% endif %}.
-{% endif %}
 {% if use_ruff %}
 Every module, class, and function/method needs a one-line docstring (ruff's `D100`–`D107` enforce presence, not content — no required sections). Test functions are exempt (see `[tool.ruff.lint.per-file-ignores]` in `pyproject.toml`).
 {% endif %}
