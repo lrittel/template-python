@@ -12,10 +12,11 @@ from the template and to update projects after changes to this template.
 
 - [copier](https://copier.readthedocs.io/en/stable/), tested with ≥9.11.0
 - [uv](https://docs.astral.sh/uv/), tested with ≥0.12.0
-- [Just](https://just.systems/) (optional)
+- [Just](https://just.systems/)
+- [direnv](https://direnv.net/)
 - [Nix](https://nix.dev/) (optional)
 - [commitizen](https://commitizen-tools.github.io/commitizen/) (optional)
-- [pre-commit](https://pre-commit.com/) (optional)
+- [pre-commit](https://pre-commit.com/)
 
 #### Creating a New Project
 

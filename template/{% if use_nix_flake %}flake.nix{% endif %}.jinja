@@ -105,13 +105,9 @@
             commitizen
 {%- endif %}
             entr
-{%- if use_just +%}
             just
-{%- endif %}
             uv
-{%- if use_pre_commit +%}
             pre-commit
-{%- endif %}
           ]) ++ [ python ];
 
           env = {
