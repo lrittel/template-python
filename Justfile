@@ -4,14 +4,21 @@ unexport PYTHONPATH
 
 [group("test")]
 clean-test-projects:
-    rm -rf test
+    find test -mindepth 2 -maxdepth 2 -name files -type d -exec rm -rf {} +
+
+[group("test")]
+[positional-arguments]
+_create-test-project name *EXTRA_ARGS:
+    mkdir -p "test/{{ name }}/files"
+
+    shift && \
+        copier copy . "test/{{ name }}/files" --trust \
+            "$@"
 
 [group("test")]
 create-test-projects: clean-test-projects
-    mkdir -p test
-
     # All features enabled.
-    copier copy . test/all-features --trust \
+    just _create-test-project all-features \
         --data description="Tests my template" \
         --data min_python_version='3.13' \
         --data project_name=all-features \
@@ -29,7 +36,7 @@ create-test-projects: clean-test-projects
         --data use_claude_code_hooks=true
 
     # No optional features enabled.
-    copier copy . test/minimal-features --trust \
+    just _create-test-project minimal-features \
         --data description="Tests my template" \
         --data min_python_version='3.10' \
         --data project_name=minimal-features \
@@ -47,7 +54,7 @@ create-test-projects: clean-test-projects
         --data use_claude_code_hooks=false
 
     # Newest Python version supported.
-    copier copy . test/python-newest --trust \
+    just _create-test-project python-newest \
         --data description="Tests the newest Python version supported" \
         --data min_python_version='3.14' \
         --data project_name=python-newest \
@@ -65,7 +72,7 @@ create-test-projects: clean-test-projects
         --data use_claude_code_hooks=true
 
     # Oldest Python version supported.
-    copier copy . test/python-oldest --trust \
+    just _create-test-project python-oldest \
         --data description="Tests the oldest Python version supported" \
         --data min_python_version='3.14' \
         --data project_name=python-oldest \
@@ -83,62 +90,28 @@ create-test-projects: clean-test-projects
         --data use_claude_code_hooks=true
 
 [group("test")]
-run-test-project-tests:
+_run-test name:
     #!/usr/bin/env bash
+    set -euxo pipefail
 
-    for p in test/* ; do
-        echo "+---------------------------------------"
-        echo "| Running checks in $p ..."
-        echo "+---------------------------------------"
-        pushd "$p"
-        just --allow-missing check
-        popd
-        echo "----------------------------------------"
-    done
+    test_dir="$(realpath "test/{{ name }}")"
+    cd "$test_dir/files"
 
-[group("test")]
-run-test-project-docs:
-    #!/usr/bin/env bash
-
-    for p in test/* ; do
-        echo "+---------------------------------------"
-        echo "| Building documentation in $p ..."
-        echo "+---------------------------------------"
-        pushd "$p"
-        just --allow-missing build-docs
-        popd
-        echo "----------------------------------------"
-    done
-
-[group("test")]
-run-test-project-programs:
-    #!/usr/bin/env bash
-
-    for p in test/* ; do
-        echo "+---------------------------------------"
-        echo "| Running main in $p ..."
-        echo "+---------------------------------------"
-        pushd "$p"
-        just --allow-missing run-app --help
-        popd
-        echo "----------------------------------------"
-    done
-
-    # Test some extra commands
-    p="test/all-features"
-    echo "+---------------------------------------"
-    echo "| Running extra commands in $p ..."
-    echo "+---------------------------------------"
-    pushd "$p"
-    just run-app foo --flag-a 1 --flag-b "/" --flag-c "c" 1 41 43
-    popd
-    echo "----------------------------------------"
-
+    # Keep just from falling back to this Justfile.
+    export JUSTFILE_CEILING="$test_dir"
+    "$test_dir/run_test.sh"
 
 [group("test")]
 run-tests: \
         clean-test-projects \
-        create-test-projects \
-        run-test-project-tests \
-        run-test-project-docs \
-        run-test-project-programs
+        create-test-projects
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    status=0
+    for d in test/*/; do
+        name="$(basename "$d")"
+        echo "=== $name"
+        just _run-test "$name" || status=1
+    done
+    exit "$status"
