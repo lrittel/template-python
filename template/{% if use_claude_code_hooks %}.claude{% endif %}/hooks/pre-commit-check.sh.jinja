@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse hook (Bash): gates `git commit` on the full test{% if use_mypy %}+typecheck{% endif %}
+# PreToolUse hook (Bash): gates `git commit` on the full test{% if use_ty %}+typecheck{% endif %}
 # suite passing. The Stop hook (stop-check.sh) only checks when there are
 # uncommitted changes, scoped for per-turn speed — this is the
 # unconditional full-suite check nothing should land without. Silent and
@@ -14,11 +14,11 @@ cd "$CLAUDE_PROJECT_DIR"
 
 tests_output="$(just run-tests 2>&1)"
 tests_status=$?
-{% if use_mypy %}
+{% if use_ty %}
 typecheck_output="$(just typecheck 2>&1)"
 typecheck_status=$?
 {% endif %}
-if [ "$tests_status" -ne 0 ]{% if use_mypy %} || [ "$typecheck_status" -ne 0 ]{% endif %}; then
+if [ "$tests_status" -ne 0 ]{% if use_ty %} || [ "$typecheck_status" -ne 0 ]{% endif %}; then
   reason=""
   if [ "$tests_status" -ne 0 ]; then
     reason="${reason}Tests failed (just run-tests):
@@ -26,7 +26,7 @@ ${tests_output}
 
 "
   fi
-{%- if use_mypy %}
+{%- if use_ty %}
   if [ "$typecheck_status" -ne 0 ]; then
     reason="${reason}Typecheck failed (just typecheck):
 ${typecheck_output}"

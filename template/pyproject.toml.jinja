@@ -25,8 +25,8 @@ dev = [
 {%- if use_ruff %}
     "ruff>=0.12.0,<0.13.0",
 {%- endif %}
-{%- if use_mypy %}
-    "mypy>=2.3.0,<3.0.0",
+{%- if use_ty %}
+    "ty>=1.5.0,<2.0.0",
 {%- endif %}
 ]
 test = [
@@ -86,10 +86,6 @@ convention = "pep257"
 # Test functions aren't required to carry docstrings — the test name is the
 # documentation.
 "tests/**" = ["D"]
-{% endif -%}
-{% if use_mypy %}
-[tool.mypy]
-ignore_missing_imports = true
 {% endif -%}
 {#
 vim: syntax=toml.jinja

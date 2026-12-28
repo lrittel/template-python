@@ -17,7 +17,7 @@
 {%- if use_ruff %}
       "Bash(just lint)",
 {%- endif %}
-{%- if use_mypy %}
+{%- if use_ty %}
       "Bash(just typecheck)",
 {%- endif %}
       "Bash(just setup)"
@@ -43,7 +43,7 @@
             "type": "command",
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-check.sh",
             "timeout": 180,
-            "statusMessage": "Running full test{% if use_mypy %}/typecheck{% endif %} suite before commit..."
+            "statusMessage": "Running full test{% if use_ty %}/typecheck{% endif %} suite before commit..."
           }
         ]
       }
@@ -55,7 +55,7 @@
             "type": "command",
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-check.sh",
             "timeout": 180,
-            "statusMessage": "Running tests{% if use_mypy %}/typecheck{% endif %}..."
+            "statusMessage": "Running tests{% if use_ty %}/typecheck{% endif %}..."
           }
         ]
       }

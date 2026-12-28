@@ -54,9 +54,9 @@ use_ruff:
     content/style)?
   default: true
 
-use_mypy:
+use_ty:
   type: bool
-  help: Do you want to type-check with mypy?
+  help: Do you want to type-check with ty?
   default: true
 
 use_claude_code_hooks:
@@ -74,6 +74,12 @@ min_python_version:
   default: "{{ available_python_versions[-1] }}"
 
 _subdirectory: "template"
+
+_migrations:
+  # Keeps the answer to use_mypy, the former name of use_ty. Without it, an update
+  # would fall back to the default.
+  - command: sed -i "s/^use_mypy:/use_ty:/" "{{ _copier_conf.answers_file }}"
+    when: "{{ _stage == 'before' }}"
 
 _tasks:
   # Also needed for updates: copier renders the old and the new version into
