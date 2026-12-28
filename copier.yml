@@ -18,10 +18,8 @@ root_module_name:
   type: str
   help: What is the name of the root module?
   default: "{{ project_name | replace('-', '_')}}"
-  validator: |-
-    {% if not (root_module_name | regex_search('^[A-Za-z][_A-Za-z0-9]*[A-Za-z0-9]')) -%}
-    The root_module_name contains invalid characters.
-    {%- endif %}
+  validator: >-
+    {% if not (root_module_name | regex_search('^[A-Za-z_][A-Za-z0-9_]*$')) %}Use letters, digits and _ only. Don't start with a digit.{% endif %}
 
 description:
   type: str
