@@ -102,23 +102,18 @@ min_python_version:
 _subdirectory: "template"
 
 _tasks:
+  # Also needed for updates: copier renders the old and the new version into
+  # temporary directories and runs the tasks there. Harmless in a repository.
   - command: |
       git init --initial-branch=main
-    when: "{{ _copier_operation }} == 'copy' }}"
   # The pre-commit hook will likely fail. But we run the command for the fixups
   # anyways. Add || true to make sure that the copier operation does not fail
   # when pre-commit reformats files.
   # Add files again to include the formatting changes done by pre-commit.
   - command: |
-      {% if use_nix %}
-        {% if use_pre_commit %}
-          nix develop -c "just run-pre-commit-all || true"
-        {% endif %}
-      {% else %}
-        {% if use_pre_commit %}
-          git add .
-          bash -c "just run-pre-commit-all || true"
-        {% endif %}
+      {% if use_pre_commit %}
+        git add .
+        bash -c "just run-pre-commit-all || true"
       {% endif %}
       git add .
-    when: "{{ use_just and _copier_operation }} in ['copy', 'update'] }}"
+    when: "{{ use_just }}"
