@@ -27,9 +27,8 @@ from the template and to update projects after changes to this template.
    `--trust` flag is required to run them.  Refer to the `_tasks:` object in
    `./copier.yml` to see which commands are run.
 3. Answer the questions and generate the project.
-4. 
-5. Set up the environment according to the readme contained in the generated project.
-6. Start programming! :)
+4. Set up the environment according to the readme contained in the generated project.
+5. Start programming! :)
 
 
 #### Updating an Existing Project
@@ -42,7 +41,8 @@ Update an existing project to the newest revision of this template:
 
 ### Using Nix
 
-This repository can be executed with `$ nix run`.
+This repository can be executed with `$ nix run`. The app runs copier with this
+template, so `copy` takes only the project path.
 
 
 #### Dependencies
@@ -53,10 +53,20 @@ This repository can be executed with `$ nix run`.
 #### Creating a New Project
 
 Same as above, but replace the copier command with:
-`$ nix run github:lrittel/template-python copy --trust https://github.com/lrittel/template-python.git <project path>`
+`$ nix run github:lrittel/template-python -- copy --trust <project path>`
 
 
 #### Updating an Existing Project
 
 Same as above, but replace the copier command with:
-`$ nix run github:lrittel/template-python update --trust`
+`$ nix run github:lrittel/template-python -- update --trust`
+
+
+## Developing the Template
+
+This repository is itself generated from
+[template-template](https://github.com/lrittel/template-template). Update it with
+`$ copier update --trust`.
+
+`$ just run-tests` generates a project for every directory in `test/` and runs its
+`run_test.sh` in the project.

@@ -2,12 +2,12 @@
   description = "A development environment as a Nix Flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
   };
 
   outputs =
     {
-      self,
+      # self,
       nixpkgs,
       ...
     }:
@@ -26,8 +26,8 @@
       requiredTools =
         pkgs: with pkgs; [
           copier
-          uv
           just
+          uv
         ];
     in
     {
@@ -51,11 +51,9 @@
             pkgs = mkPkgs system;
             package = pkgs.writeShellApplication {
               name = "run-copier";
-
               runtimeInputs = requiredTools pkgs;
-
               text = ''
-                copier "$@"
+                ${./run-copier.sh} gh:lrittel/template-python "$@"
               '';
             };
           in
