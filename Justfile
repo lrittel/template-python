@@ -84,10 +84,10 @@ run-test-project-tests:
 
     for p in test/* ; do
         echo "+---------------------------------------"
-        echo "| Running tests in $p ..."
+        echo "| Running checks in $p ..."
         echo "+---------------------------------------"
         pushd "$p"
-        just --allow-missing run-tests
+        just --allow-missing check
         popd
         echo "----------------------------------------"
     done

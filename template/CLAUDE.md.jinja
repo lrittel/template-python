@@ -14,6 +14,7 @@
 {%- set recipes = ["setup (installs dependencies)", "run-app", "run-tests", "watch-tests", "format/format-check (black + isort)"] %}
 {%- if use_ruff %}{% set recipes = recipes + ["lint (ruff — see below)"] %}{% endif %}
 {%- if use_mypy %}{% set recipes = recipes + ["typecheck (mypy)"] %}{% endif %}
+{%- set recipes = recipes + ["check (every check, including the tests)"] %}
 {%- if use_mkdocs %}{% set recipes = recipes + ["build-docs/serve-docs"] %}{% endif %}
 {%- if use_pre_commit %}{% set recipes = recipes + ["run-pre-commit/run-pre-commit-all"] %}{% endif %}
 {%- if use_github_workflow %}{% set recipes = recipes + ["run-workflows (runs the GitHub Actions workflows locally via act)"] %}{% endif %}
