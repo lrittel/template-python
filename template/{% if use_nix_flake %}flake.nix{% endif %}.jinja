@@ -80,7 +80,8 @@
     {
       packages.${system}.default = mkApplication {
         venv = pythonSet.mkVirtualEnv "{{ project_name }}-out-env" workspace.deps.default;
-        package = pythonSet.{{ project_name }};
+        # The package set uses normalized names: lowercase, with - instead of _.
+        package = pythonSet.{{ project_name | lower | regex_replace('[-_]+', '-') }};
       };
 
       apps.${system}.default = {
