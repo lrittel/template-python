@@ -12,17 +12,6 @@ clean:
     rm -rf .pytest_cache{% if use_mypy %} .mypy_cache{% endif %}{% if use_ruff %} .ruff_cache{% endif %}
     find src tests -type d -name __pycache__ -exec rm -rf {} +
 
-{% if use_mkdocs -%}
-# Build the documentation.
-[group('docs')]
-build-docs:
-    uv run mkdocs build
-
-# Serves the documentation on a local webserver.
-[group('docs')]
-serve-docs:
-    uv run mkdocs serve --watch ./src
-{% endif %}
 # Runs the main application with the given arguments.
 [group('app')]
 [positional-arguments]

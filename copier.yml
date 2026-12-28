@@ -36,11 +36,6 @@ use_commitizen:
   help: Do you want to set up a commitizen configuration?
   default: true
 
-use_mkdocs:
-  type: bool
-  help: Do you want to generate documentation via mkdocs?
-  default: true
-
 use_github_workflow:
   type: bool
   help: Do you want to generate GitHub Workflows?

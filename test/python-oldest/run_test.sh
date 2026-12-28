@@ -5,5 +5,4 @@ set -euo pipefail
 export UV_PYTHON=3.10
 
 just check
-just build-docs
 just run-app --help
