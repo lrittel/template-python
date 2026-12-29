@@ -2,6 +2,10 @@
 # generated projects.
 unexport PYTHONPATH
 
+# Runs every check.
+[group("test")]
+check: run-tests
+
 [group("test")]
 clean-test-projects:
     find test -mindepth 2 -maxdepth 2 -name files -type d -exec rm -rf {} +
